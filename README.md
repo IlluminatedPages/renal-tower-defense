@@ -1,5 +1,7 @@
 # Renal Defense
 
+> **Version 2.5.1** renames the tower "Sell" button to "Clear", and adds a copyright notice and a licence file (all rights reserved).
+>
 > **Version 2.5** fixes play on phones: the game screen no longer scrolls or zooms, the status bars are slimmer, and Restart, Home, Field guide and settings move into a ☰ menu.
 >
 > **Version 2.4** rewrites the About and Kidney text, redesigns the tower and threat cards, and shows the full Privacy Policy v1.1 on the game’s Privacy page.
@@ -43,3 +45,7 @@ Works on phones, tablets and desktop browsers. On phones and tablets the weapons
 ## Note
 
 The eGFR figure is a game score, not a medical reading. Health facts in the game are educational summaries and do not replace advice from a doctor.
+
+## Licence
+
+© 2026 Dialysis and Beyond. All rights reserved. See [LICENSE](LICENSE).

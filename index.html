@@ -348,6 +348,7 @@ body.at-home { overflow: hidden; }
 .gband b { font-family: var(--mono); font-size: 12px; text-align: center; border-radius: 999px; padding: 1px 0; color: var(--accent-ink); }
 .gband span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .hs-note { font-size: 13px; color: var(--muted); margin: 2px 2px; text-align: left; }
+.hs-copy { text-align: center; margin-top: 6px; font-family: var(--mono); font-size: 11.5px; }
 /* Tower and threat cards (2.4): icon, title, info pills, main effect, best against, how it works */
 .tcards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
 .tcard { --tc: var(--accent); background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 7%, var(--panel)), var(--panel) 46%);
@@ -631,7 +632,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 <div class="app" id="app">
   <header>
     <div>
-      <h1>Renal <span>Defense</span> <span class="vtag">2.5</span></h1>
+      <h1>Renal <span>Defense</span> <span class="vtag">2.5.1</span></h1>
       <p class="tag">Stop threats in the bloodstream before they reach the kidney.</p>
     </div>
     <div class="stats">
@@ -2162,7 +2163,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   function showTitle() { showHome(); }
 
   // ---------- Guided first game ----------
-  // Runs on the first play (and from "How to play"): goal, build, start, watch, upgrade or sell.
+  // Runs on the first play (and from "How to play"): goal, build, start, watch, upgrade or clear.
   let TUT = null;
   const tutDone = () => { try { return localStorage.getItem('rtd-tut') === 'done'; } catch (e) { return false; } };
   function clearPulse() { document.querySelectorAll('.pulse').forEach(x => x.classList.remove('pulse')); }
@@ -2201,7 +2202,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       1: ['2 of 5 · Build', 'Drag <b>Healthy diet</b> onto the glowing spot. Or tap it, then tap the spot twice.'],
       2: ['3 of 5 · Start', 'Press <b>Start wave</b>. You can keep adding towers while the wave runs.'],
       3: ['4 of 5 · Watch', 'Anything that gets past your towers hits the kidney and lowers eGFR in the top bar.'],
-      4: ['5 of 5 · Upgrade or sell', 'Tap your glowing tower to <b>Upgrade</b> it (up to level 3) or <b>Sell</b> it for 60% back.'],
+      4: ['5 of 5 · Upgrade or clear', 'Tap your glowing tower to <b>Upgrade</b> it (up to level 3) or <b>Clear</b> it to get 60% of its energy back.'],
       5: ['You’re ready', 'Tap any mascot to hear what it knows. The <b>Field guide</b> shows which tower beats which threat.']
     }[n];
     const coach = $('coach');
@@ -3010,7 +3011,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     const q = t.quote;
     pop.innerHTML = (q ? `<div class="say"><b>${q.role ? 'My job' : `Kidney at ${q.stage}`}</b>${q.text}</div>` : '') + `<div class="ph"><span>${d.name} <small>· level ${t.level}</small></span><button class="x" type="button" aria-label="Close">×</button></div>
       <div class="pb"><button class="btn primary" type="button" data-a="up" ${max || S.coins < cost ? 'disabled' : ''}>${max ? 'Max level' : `Upgrade ${cost}`}</button>
-      <button class="btn" type="button" data-a="sell">Sell +${refund(t)}</button></div>`;
+      <button class="btn" type="button" data-a="sell" aria-label="Clear this tower and get ${refund(t)} energy back">Clear +${refund(t)}</button></div>`;
     pop.querySelector('.x').addEventListener('click', () => { S.sel = null; panelKey = ''; });
     pop.querySelector('[data-a="up"]').addEventListener('click', () => doUpgrade(t));
     pop.querySelector('[data-a="sell"]').addEventListener('click', () => doSell(t));
@@ -3047,7 +3048,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         </dl>
         <div class="row">
           <button class="btn" style="flex:1" id="up" type="button" ${max || S.coins < cost ? 'disabled' : ''}>${max ? 'Max level' : `Upgrade · ${cost}`}</button>
-          <button class="btn" style="flex:1" id="sell" type="button">Sell · +${refund(t)}</button>
+          <button class="btn" style="flex:1" id="sell" type="button" aria-label="Clear this tower and get ${refund(t)} energy back">Clear · +${refund(t)}</button>
         </div>`;
       $('up').addEventListener('click', () => doUpgrade(t));
       $('sell').addEventListener('click', () => doSell(t));
@@ -3057,13 +3058,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       const isE = S.fact.kind === 'enemy', d = isE ? ENEMIES[S.fact.key] : TOWERS[S.fact.key];
       panel.innerHTML = `<p class="eyebrow">${isE ? 'Enemy' : 'Tower'}</p><h2>${d.name}</h2><p>${d.fact}</p>
         ${isE ? `<p class="note"><b>How to stop it.</b> ${BEATEN[S.fact.key]}</p><dl class="kv"><dt>Base health</dt><dd>${d.hp}</dd><dt>Armour</dt><dd>${d.armor}</dd><dt>eGFR lost if it gets through</dt><dd>−${d.leak}</dd><dt>Score if stopped</dt><dd>${d.pts}</dd></dl>`
-              : `<p class="note">Tap a free tissue square to build. Tap a built tower to upgrade or sell it.</p>`}`;
+              : `<p class="note">Tap a free tissue square to build. Tap a built tower to upgrade or clear it.</p>`}`;
       return;
     }
     panel.innerHTML = `<p class="eyebrow">How to play</p><h2>Defend the kidney</h2>
       <ol>
         <li>Drag a tower onto the board beside the vessel, or pick it and click where it should go.</li>
-        <li>Click a placed mascot to hear what it has to say, or to upgrade or sell it.</li>
+        <li>Click a placed mascot to hear what it has to say, or to upgrade or clear it.</li>
         <li>Open the Field guide to see which tower beats which threat.</li>
         <li>Start the wave. Each threat that reaches the kidney lowers eGFR for good.</li>
         <li>Clear 5 stages of 5 waves without falling to G5.</li>
@@ -3181,7 +3182,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <button class="btn" id="h-privacy" type="button">Privacy policy<small>No data collected</small></button>
         <a class="btn" id="h-ig" href="${IG}" target="_blank" rel="noopener">Instagram ↗<small>@dialysisandbeyond</small></a>
       </nav>
-      <p class="home-foot">An educational game, not medical advice. Ask your doctor about your own health.<br><span>Version 2.5</span></p>
+      <p class="home-foot">An educational game, not medical advice. Ask your doctor about your own health.<br><span>Version 2.5.1 · © 2026 Dialysis and Beyond. All rights reserved.</span></p>
     </div>
     <div class="hsheet" id="hsheet" hidden role="dialog" aria-modal="true" aria-labelledby="hs-title">
       <div class="hs-in">
@@ -3396,7 +3397,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
           <p>Renal Defense is a personal, independent project. It is not sponsored or endorsed by any organisation.</p>
           <p>This game is for learning and entertainment only. It does not replace professional medical advice.</p>
           <p>If you have health concerns, please speak to your doctor.</p></div>
-      </div>`;
+      </div><p class="hs-note hs-copy">© 2026 Dialysis and Beyond. All rights reserved.</p>`;
     } else if (key === 'donate') {
       body.innerHTML = `<div class="cards">
         <div class="fcard hl wide"><span class="ek">Support the project</span><h3>Buy Nat a coffee</h3>
