@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Renal Defense: a free kidney health tower defense game. Place healthy-habit defenders to stop threats before they reach the kidney.">
-<meta name="theme-color" content="#171113">
+<meta name="theme-color" content="#1c0e13">
 <meta property="og:title" content="Renal Defense">
 <meta property="og:description" content="A kidney health tower defense game. Stop threats in the bloodstream before they reach the kidney.">
 <meta property="og:type" content="website">
@@ -28,17 +28,17 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 /* Layout: header with a full-width eGFR life bar, then the board with a control rail beside it (rail drops below on narrow screens).
    Deliberate single dark theme: kidney-cortex neutrals with an amber accent; semantic stage colours for the life bar. */
 :root {
-  --bg: #171113;
-  --panel: #221a1d;
-  --panel-2: #2c2125;
-  --line: #3d2e33;
+  --bg: #1c0e13;
+  --panel: #351c24;
+  --panel-2: #492833;
+  --line: #67404a;
   --fg: #f3e9e5;
-  --muted: #b5a29e;
+  --muted: #d3bab4;
   --accent: #f0b44c;
   --accent-ink: #2a1a06;
   --good: #7cc6a4;
@@ -50,7 +50,7 @@
   --reg: #c79be6;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --mono: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -627,24 +627,295 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 /* the upright board is sized by height, so it drops the edge-to-edge rule used by the wide board on phones */
 .board > .stage.portrait { width: min(100%, calc((100dvh - var(--reserve)) * var(--ar))); min-width: 0; max-width: 100%; margin-inline: auto; }
+
+/* ---------- Mascot-style interface (2.6) ----------
+   The interface is drawn the way the mascots are: dark ink outlines, glossy tops, solid lower lips, rounded shapes, and
+   each defender's own colour on its tile. One set of parts (panel, button, tile) is used on every screen. */
+:root { --ink: #16080c; --lip: #10050a; --tc: var(--accent);
+  --gloss: inset 0 2px 0 rgba(255,255,255,.14), inset 0 -10px 16px rgba(0,0,0,.14); }
+body { background: radial-gradient(110% 80% at 50% 0%, #4a2230 0%, #2a141b 52%, var(--bg) 100%) fixed; }
+svg.ic { width: 1.1em; height: 1.1em; fill: currentColor; flex: none; display: inline-block; vertical-align: -.16em; }
+.k, .eyebrow, .ksay b, .pop .say b, .coach .ct, .echips .none, table.guide th, table.score th, .overlay .facts span, .fcard .ek, .pol-meta dt {
+  text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 700; }
+.home .eyebrow { letter-spacing: .02em; font-size: 14px; }
+/* panels */
+.stat, .gfr, .card, .pop, .coach, .ctx, .fcard, .tcard, .pol section, .pol-head, .report, .overlay .box, .echip {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 2.5px solid var(--ink); box-shadow: var(--gloss), 0 2px 0 var(--lip); }
+.card, .fcard, .tcard, .overlay .box, .pol section, .pol-head { border-radius: 20px; }
+.fcard.hl, .pol-head { border-color: var(--ink); background: linear-gradient(180deg, #6b4027, var(--panel)); }
+.tcard { background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 30%, var(--panel)), var(--panel) 50%); }
+.tc-ic { background: color-mix(in srgb, var(--tc) 34%, var(--panel)); border: 2.5px solid var(--ink); box-shadow: var(--gloss); }
+.tc-box { background: rgba(20,7,12,.32); border-color: transparent; }
+/* buttons: press down into their own lip */
+.btn, .tool, .hmode, .hs-tab, .hsound, .seg button, .coach .cx {
+  font-family: var(--display); font-weight: 700; color: var(--fg); background: linear-gradient(180deg, #7b4553, #57303c); border: 2.5px solid var(--ink);
+  border-radius: 14px; box-shadow: inset 0 2px 0 rgba(255,255,255,.2), 0 1.5px 0 var(--lip); transition: transform .07s ease, box-shadow .07s ease, filter .15s; }
+.btn:hover:not(:disabled), .tool:hover, .hmode:hover, .hs-tab:hover, .hsound:hover, .seg button:hover { border-color: var(--ink); filter: brightness(1.12); }
+.btn:active:not(:disabled), .tool:active, .hmode:active, .hs-tab:active, .hsound:active, .seg button:active, .tbtn:active:not(:disabled) { transform: translateY(1.5px); box-shadow: inset 0 2px 0 rgba(255,255,255,.14), 0 0 0 var(--lip); }
+.btn.primary, .hs-tab[aria-selected="true"], .hmode[aria-checked="true"], .seg button[aria-pressed="true"], .seg .pause[aria-pressed="true"], .mctrl #mpause[aria-pressed="true"] {
+  color: var(--accent-ink); background: linear-gradient(180deg, #ffd980, #f0a93c); border-color: var(--ink); box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 1.5px 0 #7a4a0c; }
+.btn.primary:active:not(:disabled) { box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 0 0 #7a4a0c; }
+.btn:disabled { opacity: 1; color: #b99ba0; background: #3d232b; box-shadow: none; }
+.btn.danger { color: #ffd9d2; background: linear-gradient(180deg, #b5404a, #862833); border-color: var(--ink); }
+.btn.nudge { border-color: var(--accent); }
+button:focus-visible, a:focus-visible, input:focus-visible, .home a:focus-visible, .home button:focus-visible { outline: 3px solid #fff3e6; outline-offset: 2px; }
+.switch { font-weight: 700; min-height: 44px; }
+.switch input { width: 48px; height: 28px; background: #26121a; border: 2.5px solid var(--ink); }
+.switch input::after { width: 19px; height: 19px; top: 2px; left: 2px; background: #cbb0ab; }
+.switch input:checked { background: #7cc6a4; border-color: var(--ink); }
+.switch input:checked::after { transform: translateX(20px); background: #fff8ee; }
+.tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.tool { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 54px; padding: 5px 0 4px; font-size: 12px; line-height: 1.1; cursor: pointer; }
+.tool .ic { width: 21px; height: 21px; }
+.tool[aria-pressed="false"] { color: #b99ba0; background: #3d232b; }
+.tool[aria-pressed="false"] { position: relative; }
+.tool[aria-pressed="false"]::after { content: ""; position: absolute; left: 50%; top: 9px; width: 3px; height: 24px; border-radius: 3px; background: #ff9d8f; transform: translateX(-50%) rotate(45deg); }
+.seg { gap: 5px; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; }
+.seg button { min-height: 38px; padding: 0; border-radius: 11px; font-size: 14px; }
+.seg .pause { font-family: var(--display); padding: 0 10px; }
+/* status bar */
+.stat { position: relative; display: grid; grid-template-columns: auto auto; column-gap: 8px; align-items: center; min-width: 0; padding: 4px 12px 5px 9px; border-radius: 15px; }
+.stat .ic { grid-row: 1 / 3; width: 24px; height: 24px; color: #e8b7ac; }
+.stat .k { line-height: 1.1; }
+.stat .v { font-family: var(--display); font-weight: 800; font-size: 21px; line-height: 1.1; white-space: nowrap; }
+.st-score .ic { color: #ffd980; }
+.st-energy { background: linear-gradient(180deg, #ffd980, #f0a93c); box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 2px 0 #7a4a0c; }
+.st-energy .k, .st-energy .v, .st-energy .ic { color: var(--accent-ink); }
+.gfr { position: relative; border-radius: 18px; grid-template-columns: auto minmax(0, 1fr); gap: 3px 10px; align-items: center; padding: 5px 14px 7px 8px; }
+.gfr-face { grid-row: 1 / 3; width: 50px; height: 50px; margin-block: -4px; }
+.gfr-face .m-ok, .gfr-face .m-bad { fill: none; stroke: #16080c; stroke-width: 3; stroke-linecap: round; }
+.gfr-face .m-bad, .gfr.worried .m-ok { display: none; } .gfr.worried .m-bad { display: inline; }
+.gfr-head { flex-wrap: nowrap; }
+.gfr-val { font-weight: 800; line-height: 1.1; }
+.pill { font-size: 13px; border: 2px solid var(--ink); }
+.track { grid-area: 2 / 2; height: 24px; background: #26121a; border: 2.5px solid var(--ink); }
+.fill { box-shadow: inset 0 4px 0 rgba(255,255,255,.34), inset 0 -4px 0 rgba(0,0,0,.14); }
+.tick { background: var(--ink); opacity: .55; }
+.bands { display: block; grid-area: 2 / 2; z-index: 1; height: auto; align-self: center; font-size: 12px; font-weight: 800; color: #fff8ee; line-height: 1; pointer-events: none; paint-order: stroke; -webkit-text-stroke: 2px var(--ink); }
+.bands span { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+/* the board sits in an inked frame */
+.stage { border: 3px solid var(--ink); border-radius: 20px; box-shadow: 0 2px 0 var(--lip); }
+.dragghost { filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+.ksay { box-shadow: 0 2px 0 var(--lip); }
+aside .card { box-shadow: var(--gloss), 0 2px 0 var(--lip); }
+.hint { background: #f3e9e5; color: #2c1016; border: 2.5px solid var(--ink); font-weight: 700; }
+.ksay, .pop .say, .ctx .say { background: #fff3e6; color: #2c1016; border: 2.5px solid var(--ink); }
+.coach { border-color: var(--ink); background: #fff3e6; color: #2c1016; box-shadow: 0 2px 0 var(--lip); border-radius: 16px; }
+.coach .ct, .ksay b, .pop .say b, .ctx .say b { color: #9c2f38; }
+.coach .cx { min-height: 40px; }
+.pop { border-radius: 18px; }
+.ph { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 17px; line-height: 1.2; }
+.pop .ph { font-size: 15.5px; font-weight: 800; }
+.ph small { font-family: var(--body); font-weight: 400; font-size: 13px; color: var(--muted); }
+.x, .pop .x { font: 700 22px/1 var(--display); min-width: 40px; min-height: 36px; margin: -4px -4px -4px 0; color: var(--fg); background: none; border: 0; cursor: pointer; }
+.pop { width: 252px; } .pop .btn { min-height: 44px; } .pb .btn { white-space: nowrap; }
+/* defender tiles */
+.tbtn { position: relative; background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 62%, #5a2b38), color-mix(in srgb, var(--tc) 26%, #3a1c25)); border: 2.5px solid var(--ink); border-radius: 16px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.3), 0 2px 0 var(--lip); transition: transform .07s ease, filter .15s; }
+.tbtn.premium { background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 62%, #5a2b38), color-mix(in srgb, var(--tc) 26%, #3a1c25)); }
+.tbtn:hover:not(:disabled) { background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 72%, #5a2b38), color-mix(in srgb, var(--tc) 36%, #3a1c25)); transform: translateY(-2px); }
+.tbtn[aria-pressed="true"] { border-color: #fff3e6; box-shadow: 0 0 0 2.5px var(--ink), 0 2px 0 2.5px var(--lip); }
+.tbtn canvas { pointer-events: none; }
+.tbtn .nm { font-family: var(--display); font-weight: 700; color: #fff8ee; text-shadow: 0 1px 2px rgba(22,8,12,.75); }
+.tbtn kbd { position: absolute; top: 5px; left: 5px; min-width: 20px; padding: 1px 0; border-radius: 7px; background: var(--ink); color: #f3e9e5; font: 700 12px/1.4 var(--display); text-align: center; }
+@media (pointer: coarse) { .tbtn kbd { display: none; } }
+.tbtn .cost { display: inline-flex; align-items: center; justify-content: center; gap: 2px; font-family: var(--display); font-weight: 800; font-size: 14px; line-height: 1; color: var(--accent-ink); background: #ffd070; border: 2px solid var(--ink); border-radius: 999px; padding: 2px 8px 2px 5px; text-shadow: none; white-space: nowrap; }
+.tbtn .cost .i-lock { display: none; }
+.tbtn:disabled { opacity: 1; }
+.tbtn:disabled:not(.locked) { filter: saturate(.55) brightness(.72); }
+.tbtn.locked { opacity: 1; background: #32191f; box-shadow: none; }
+.tbtn.locked canvas { filter: brightness(0) opacity(.42); }
+.tbtn.locked .nm { color: #c5a8a6; text-shadow: none; }
+.tbtn.locked .cost { background: none; border-color: transparent; color: #d3bab4; font-size: 12.5px; padding-inline: 0; }
+.tbtn.locked .cost::after { content: none; }
+.tbtn.locked .i-bolt { display: none; } .tbtn.locked .cost .i-lock { display: inline-block; }
+/* threats */
+.elist { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-inline: -4px; }
+.erow { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; padding: 4px 0 6px; background: rgba(20,7,12,.34); border: 2px solid transparent; border-radius: 13px; text-align: center; }
+.erow canvas { width: 44px; height: 44px; }
+.erow .en { font-size: 11px; letter-spacing: -.03em; }
+.erow .ec { position: absolute; top: -5px; right: -3px; padding: 1px 6px; border-radius: 999px; background: #ffd070; color: var(--accent-ink); border: 2px solid var(--ink); font: 800 12.5px/1.3 var(--display); }
+.erow .ec:empty { display: none; }
+.erow.idle { opacity: 1; } .erow.idle canvas { opacity: .4; } .erow.idle .en { color: #b99ba0; }
+.erow.live, .erow:hover { border-color: #e2625b; }
+.echip { color: var(--fg); min-height: 40px; padding: 0 12px 0 5px; font-family: var(--display); font-size: 15px; font-weight: 800; box-shadow: var(--gloss), 0 1.5px 0 var(--lip); }
+.echip canvas { width: 32px; height: 32px; }
+/* the strip under the board on upright phones and tablets */
+  .ctx { overflow-y: auto; border-radius: 18px; padding: 9px 12px 10px; display: grid; gap: 6px; align-content: safe center; font-size: 14.5px; line-height: 1.4; }
+.ctx[hidden] { display: none; }
+.ctx p { margin: 0; color: #ead8d2; } .ctx b { color: var(--fg); } .ctx p.do { color: #ffd980; font-weight: 700; }
+.ctx.tower { align-content: start; } .ctx.tower .say { order: 3; }
+.ctx.tip { text-align: center; text-wrap: balance; }
+.ctx.tower .say { border-radius: 14px; padding: 6px 10px; font-size: 13.5px; line-height: 1.35; } .ctx .say b { margin-right: 6px; font-family: var(--display); }
+.ctx .pb { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ctx .pb .btn { min-height: 46px; padding: 4px 8px; }
+.ctx .turn { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 13.5px; }
+.ctx .turn::before { content: ""; width: 12px; height: 19px; border: 2px solid currentColor; border-radius: 4px; transform: rotate(-90deg); }
+/* dialogs cover the whole screen on every device, so a long report never scrolls inside the board */
+.overlay, .overlay.full { position: fixed; inset: 0; z-index: 45; background: rgba(22,8,12,.74); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.overlay .box { padding: 22px 20px 20px; width: min(500px, 100%); }
+.overlay p { color: #ead8d2; }
+.overlay .row .btn { min-height: 48px; }
+/* home */
+.home { background: radial-gradient(110% 80% at 50% 0%, #6a2c3a 0%, #34171f 52%, var(--bg) 100%); }
+.logo { color: #fff3e6; -webkit-text-stroke: .075em var(--ink); paint-order: stroke fill; text-shadow: 0 .03em 0 var(--ink); }
+.logo { white-space: nowrap; }
+.home h1 { color: #fff3e6; }
+h1 { text-shadow: 0 1px 0 var(--ink); }
+.hmode, .hmode[aria-checked="true"] { padding: 8px 4px; }
+.hmode small { font-size: 12.5px; } .hmode[aria-checked="true"] small, .hmode[aria-checked="true"] .st { color: #5e2a12; }
+.hstart { border: 2.5px solid var(--ink); font-weight: 800; box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 2px 0 #7a4a0c; }
+@media (prefers-reduced-motion: no-preference) { @keyframes hglow { 0%, 100% { box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 2px 0 #7a4a0c, 0 0 10px rgba(240,180,76,.12); } 50% { box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 2px 0 #7a4a0c, 0 0 18px rgba(240,180,76,.32); } } }
+.hmenu .btn { background: linear-gradient(180deg, #7b4553, #57303c); font-size: 15.5px; } .hmenu .btn small { font-size: 12.5px; }
+.hsound { font-size: 14px; min-height: 40px; min-width: 64px; } .hsound[aria-pressed="true"] { border-color: var(--ink); }
+.home-foot { font-size: 13px; } .home-foot span { font-size: 12px; }
+.home-blurb { font-size: 14px; }
+.hs-tabs { background: #2a141b; border: 2.5px solid var(--ink); border-radius: 18px; padding: 6px 6px 8px; margin-inline: 0; }
+@media (max-width: 480px) { .hs-tabs .hs-tab { flex: 1 1 auto; padding: 5px 1px; font-size: 12px; } }
+@media (max-height: 740px) { .hsound { top: calc(3px + env(safe-area-inset-top, 0px)); min-height: 34px; padding-block: 2px; min-width: 58px; } }
+
+/* desktop and sideways tablets: title, life bar and stats share one row, which gives the board the height */
+@media (min-width: 1101px), (min-width: 921px) and (min-height: 521px), (min-width: 921px) and (orientation: portrait) {
+  .app { max-width: clamp(1260px, calc((100dvh - 215px) * 1.6 + 376px), 1900px); grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 16px; padding-block: 12px 14px; align-items: center; }
+  header { display: contents; }
+  header .tag, header .vtag { display: none; }
+  header h1 { font-size: 25px; line-height: .95; } header h1 span { display: block; }
+  .stats { grid-area: 1 / 3; flex-wrap: nowrap; gap: 7px; }
+  .stat .v { font-size: 21px; }
+  .gfr { grid-area: 1 / 2; padding: 5px 14px 7px 8px; gap: 3px 10px; } .track { height: 24px; }
+  .main { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) 316px; }
+  .card { padding: 13px 14px 14px; }
+  aside { padding: 0 4px 5px 0; }
+  #start { min-height: 54px; font-size: 18px; font-weight: 800; }
+  .build { gap: 8px; }
+  .tbtn { padding: 2px 4px 8px; align-content: end; }
+  .tbtn canvas { width: 70px; height: 70px; margin-bottom: -4px; }
+  .tbtn .nm { gap: 3px; font-size: 13.5px; line-height: 1.1; height: 100%; align-content: space-between; }
+}
+@media (min-width: 921px) and (max-width: 1320px) { .st-mode { display: none; } .stat { padding-inline: 7px 9px; } .stat .v small { display: none; } }
+@media (min-width: 921px) and (min-height: 521px) and (max-height: 760px) { .tbtn canvas { width: 54px; height: 54px; } .tbtn .nm { font-size: 12.5px; } .card { gap: 7px; padding-block: 10px; } .erow canvas { width: 32px; height: 32px; } #start { min-height: 48px; } }
+
+/* phones and upright tablets */
+@media (max-width: 920px), (max-width: 1100px) and (max-height: 520px) and (orientation: landscape) {
+  .dock { background: linear-gradient(180deg, #4a2733, #2a141b); border-top: 3px solid var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 2px 0 rgba(255,255,255,.1); }
+  .tbtn { padding: 1px 2px 6px; border-radius: 13px; align-content: end; box-shadow: inset 0 2px 0 rgba(255,255,255,.3), 0 1.5px 0 var(--lip); }
+  .tbtn canvas { width: 42px; height: 42px; margin-bottom: -3px; }
+  .tbtn.locked .cost { font-size: 11.5px; gap: 1px; } .tbtn.locked .cost .ic { width: 11px; height: 11px; }
+  .tbtn .cost { padding-inline: 3px 6px; font-size: 13px; }
+  .mctrl #mstart { font-size: 18px; font-weight: 800; }
+  .mctrl .btn:not(#mstart) { font-size: 17px; display: inline-flex; align-items: center; justify-content: center; }
+  .mctrl #mrestart, .mctrl #mhome, .mctrl #mguide { display: none !important; }
+  .stat .k { font-size: 12px; } .stat .ic { width: 18px; height: 18px; }
+  aside .card { width: min(560px, 100%); margin-inline: auto; padding: 16px; }
+  .tool { min-height: 64px; font-size: 13px; }
+}
+@media (max-width: 920px) and (orientation: portrait) {
+  .app { gap: 8px; padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+  .main { align-self: stretch; min-height: 0; align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+  .board { gap: 8px; min-height: 0; align-content: center; }
+  .ctx-on .board { grid-template-rows: auto auto minmax(0, 1fr); }
+  .board > .stage { width: min(100%, calc((100dvh - var(--reserve)) * var(--ar))); max-width: 100%; margin-inline: auto; }
+  .stats { gap: 6px; }
+  .stat { display: flex; align-items: center; justify-content: flex-start; gap: 5px; padding: 4px 8px; border-radius: 12px; min-height: 36px; }
+  .stat .k { display: none; } .stat .v { font-size: 18px; }
+  .st-stage .v small, .st-wave .v small { display: none; }
+  .st-stage .v::before { content: "Stage "; font-size: 13px; font-weight: 700; } .st-wave .v::before { content: "Wave "; font-size: 13px; font-weight: 700; }
+  .st-stage .ic, .st-wave .ic { display: none; } .st-stage, .st-wave { justify-content: center; }
+  .gfr { padding: 3px 10px 5px 5px; gap: 1px 8px; border-radius: 15px; } .gfr-face { width: 44px; height: 44px; }
+  .gfr-head .k { font-size: 12.5px; } .gfr-val { font-size: 18px; }
+  .track { height: 19px; } .bands { display: block; font-size: 11px; height: auto; }
+  .echips { min-height: 43px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 3px; } .echip { flex: none; min-height: 40px; font-size: 15px; } .echip canvas { width: 32px; height: 32px; }
+  .echips[hidden] { display: flex !important; visibility: hidden; }
+  .echips .none { white-space: nowrap; padding-left: 4px; font-size: 13.5px; }
+  .dock { gap: 9px; padding-top: 9px; padding-bottom: calc(11px + env(safe-area-inset-bottom, 0px)); }
+}
+/* tall phones: two rows of bigger, named tiles, starters on top */
+@media (max-width: 600px) and (min-height: 740px) and (orientation: portrait) {
+  .build { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px 6px; }
+  .tbtn { grid-column: span 3; } .tbtn:nth-child(-n+3) { grid-column: span 4; }
+  .tbtn canvas { width: 47px; height: 47px; }
+  .ctx { padding-block: 7px 8px; gap: 5px; } .ctx .pb .btn { min-height: 44px; } .ctx.tower .say { font-size: 13px; line-height: 1.3; padding-block: 4px; }
+  .tbtn .nm { display: grid; justify-items: center; gap: 2px; font-size: 12.5px; line-height: 1.05; }
+  .tbtn .nm > span:first-child { display: block; }
+}
+/* shorter phones: the life bar takes one line and the seven tiles share one row */
+@media (max-width: 600px) and (max-height: 739px) and (orientation: portrait) {
+  .gfr { grid-template-columns: auto minmax(0, 1fr) auto; padding: 1px 9px 1px 4px; min-height: 34px; } .gfr-face { grid-row: 1; width: 32px; height: 32px; margin: 0; }
+  .gfr-head { grid-area: 1 / 3; } .gfr-head .k { display: none; } .track { grid-area: 1 / 2; } .bands { display: none; }
+  .tbtn .cost { padding-inline: 5px; } .tbtn .cost .ic, .tbtn.locked .cost .ic { display: none; } .tbtn.locked .cost { padding: 2px 0; font-size: 11px; letter-spacing: -.02em; }
+  .echips { min-height: 39px; } .echip { min-height: 36px; } .echip canvas { width: 28px; height: 28px; }
+  .tbtn canvas { width: min(42px, 100%); height: auto; }
+  .ctx { padding: 6px 10px 7px; font-size: 13.5px; gap: 4px; } .ctx .ph { font-size: 16px; } .ctx .x { margin-block: -7px; } .ctx .pb .btn { min-height: 44px; } .ctx.tower .say { font-size: 12.5px; line-height: 1.3; padding: 3px 8px; }
+}
+/* upright tablets */
+@media (min-width: 601px) and (max-width: 920px) and (orientation: portrait) {
+  .app { padding-inline: 14px; }
+  .stat { min-height: 46px; justify-content: center; } .stat .v { font-size: 23px; } .stat .ic { width: 24px; height: 24px; }
+  .gfr-face { width: 58px; height: 58px; } .track { height: 26px; } .bands { font-size: 13px; }
+  .build { gap: 8px; } .tbtn { border-radius: 18px; padding-bottom: 9px; } .tbtn canvas { width: 96px; height: 96px; }
+  .tbtn .nm { display: grid; justify-items: center; gap: 4px; font-size: 14.5px; line-height: 1.1; height: 100%; align-content: space-between; } .tbtn .nm > span:first-child { display: block; }
+  .tbtn .cost, .tbtn.locked .cost { font-size: 15px; }
+  .mctrl #mstart { min-height: 58px; font-size: 22px; } .mctrl .btn:not(#mstart) { min-width: 68px; font-size: 21px; }
+  .dock { padding-inline: 14px; }
+  .ctx { font-size: 17px; } .ctx .ph { font-size: 21px; } .ctx .ph small, .ctx.tower .say { font-size: 16px; } .ctx .pb .btn { min-height: 52px; font-size: 18px; }
+}
+/* phones held sideways */
+@media (max-width: 1100px) and (max-height: 520px) and (orientation: landscape) {
+  .app { gap: 5px 8px; padding-block: 5px 6px; }
+  .stats { grid-template-columns: repeat(4, auto); }
+  .stat { display: flex; justify-content: center; gap: 4px; padding: 3px 5px; border-radius: 11px; min-height: 34px; } .stat .k { display: none; } .stat .v { font-size: 15px; } .stat .ic { width: 15px; height: 15px; }
+  .gfr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; padding: 2px 8px 2px 4px; border-radius: 12px; min-height: 34px; }
+  .gfr-face { grid-row: 1; width: 30px; height: 30px; margin: 0; } .gfr-head .k { display: none; } .gfr-head { grid-area: 1 / 3; } .gfr-val { font-size: 15px; gap: 4px; }
+  .track { grid-area: 1 / 2; height: 17px; } .bands { display: none; }
+  .stage { border-width: 2.5px; border-radius: 14px; box-shadow: none; }
+  .dock { border-top: 0; border-left: 3px solid var(--ink); gap: 9px; }
+  .build { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 7px 5px; }
+  .tbtn { grid-column: span 3; } .tbtn:nth-child(-n+3) { grid-column: span 4; }
+  .tbtn canvas { width: 54px; height: 54px; }
+  .echips { top: 6px; max-height: 82px; overflow: hidden; } .echip { min-height: 36px; font-size: 13.5px; padding-right: 8px; } .echip canvas { width: 26px; height: 26px; }
+  .overlay .box { width: min(620px, 100%); padding: 16px; gap: 9px; }
+}
+@media (max-width: 760px) and (max-height: 520px) and (orientation: landscape), (max-width: 1100px) and (max-height: 365px) and (orientation: landscape) {
+  .echips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .echip { flex: none; }
+  .build { gap: 6px 4px; } .tbtn canvas { width: 40px; height: 40px; } .tbtn .cost .ic, .tbtn.locked .cost .ic { display: none; } .tbtn .cost { padding-inline: 6px; } .tbtn.locked .cost { font-size: 11px; padding-inline: 0; }
+}
+@media (max-width: 1100px) and (max-height: 520px) and (orientation: landscape) {
+  .hsound { top: 5px; min-height: 34px; padding-block: 2px; }
+}
+@media (min-width: 921px) and (min-height: 521px) and (pointer: coarse) { .seg button { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .btn, .tool, .tbtn, .seg button { transition: none; } }
 </style>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2 4.5 13.5h6L9 22l10.5-12.500h-6.500z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.1 6.7.9-4.9 4.6 1.2 6.600L12 17.500l-5.9 3.2 1.2-6.600L2.4 9.500l6.7-.900z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 2.500a1.5 1.5 0 0 1 3 0V3l11 3.200c1 .3 1 1.5.1 1.900L8 13v8.500a1.5 1.5 0 0 1-3 0z"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c3.3-4 6.7-4 10 0s6.7 4 10 0M2 16.500c3.3-4 6.7-4 10 0s6.7 4 10 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.8"/><rect x="14" y="4" width="5" height="16" rx="1.8"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 2.5 11.5 5 12.500V20a1.2 1.2 0 0 0 1.2 1.200H10V15h4v6.200h3.800A1.2 1.2 0 0 0 19 20v-7.500l2.5-1z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M11 5.500C8.5 3.8 5.5 3.5 2.5 4v14.500c3-.5 6-.2 8.5 1.500zM13 5.500c2.5-1.7 5.5-2 8.5-1.500v14.500c-3-.5-6-.2-8.5 1.500z"/></symbol>
+<symbol id="i-restart" viewBox="0 0 24 24"><path d="M19 13a7 7 0 1 1-2.2-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M19.8 2.800v7h-7z"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 5.5 20 3v12.500a3.2 3.2 0 1 1-2.5-3.100V7.500L11.5 9v9.500A3.2 3.2 0 1 1 9 15.400z"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5.5-4.500v15L7 15H3z"/><path d="M16 8.500c1.8 2 1.8 5 0 7M18.8 5.800c3.3 3.5 3.3 9 0 12.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M7.5 10V7.500a4.5 4.5 0 0 1 9 0V10" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="10" width="16" height="11.5" rx="3"/></symbol>
+</defs></svg>
 <div class="app" id="app">
   <header>
     <div>
-      <h1>Renal <span>Defense</span> <span class="vtag">2.5.1</span></h1>
+      <h1>Renal <span>Defense</span> <span class="vtag">2.6</span></h1>
       <p class="tag">Stop threats in the bloodstream before they reach the kidney.</p>
     </div>
     <div class="stats">
-      <div class="stat"><div class="k">Score</div><div class="v" id="score">0</div></div>
-      <div class="stat"><div class="k">Energy</div><div class="v" id="coins">150</div></div>
-      <div class="stat"><div class="k">Mode</div><div class="v" id="mode">Medium</div></div>
-      <div class="stat"><div class="k">Stage</div><div class="v" id="stage">1 <small>/ 5</small></div></div>
-      <div class="stat"><div class="k">Wave</div><div class="v" id="wave">1 <small>/ 5</small></div></div>
+      <div class="stat st-score"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><div class="k">Score</div><div class="v" id="score">0</div></div>
+      <div class="stat st-energy"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><div class="k">Energy</div><div class="v" id="coins">150</div></div>
+      <div class="stat st-mode"><div class="k">Mode</div><div class="v" id="mode">Medium</div></div>
+      <div class="stat st-stage"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg><div class="k">Stage</div><div class="v" id="stage">1 <small>/ 5</small></div></div>
+      <div class="stat st-wave"><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg><div class="k">Wave</div><div class="v" id="wave">1 <small>/ 5</small></div></div>
     </div>
   </header>
 
   <section class="gfr" id="gfr" aria-label="Kidney function">
+    <svg class="gfr-face" viewBox="0 0 64 64" aria-hidden="true"><path d="M35 6c14 0 22 11 22 26S49 58 35 58c-12 0-18-8-14-16 2-5 7-6 7-10s-5-5-7-10C17 14 23 6 35 6z" fill="#dc5a54" stroke="#16080c" stroke-width="4.5" stroke-linejoin="round"/><path d="M40 13c6 2 9 6 10.5 11" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/><g fill="#fff"><circle cx="36" cy="28" r="5.5"/><circle cx="49" cy="28" r="5.5"/></g><g fill="#1d1517"><circle cx="37" cy="29" r="2.8"/><circle cx="48.5" cy="29" r="2.8"/></g><path class="m-ok" d="M37 39c3 4 8 4 11 0"/><path class="m-bad" d="M37 43c3-4 8-4 11 0"/></svg>
     <div class="gfr-head">
       <div class="k">Kidney function · eGFR</div>
       <div class="gfr-val"><span id="egfr">100</span><span class="pill" id="pill">G1</span></div>
@@ -671,17 +942,17 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         <div class="overlay" id="overlay"><div class="box" id="ov"></div></div>
       </div>
       <div class="echips" id="echips" aria-label="Enemies on the board"></div>
-      <p class="rotate-tip">Turn your phone sideways for a bigger board</p>
+      <div class="ctx" id="ctx" aria-live="polite" hidden></div>
       <div class="dock" id="dock">
         <div class="build" id="build"></div>
         <div class="mctrl">
           <button class="btn primary" id="mstart" type="button">Start wave</button>
           <button class="btn" id="mspeed" type="button" aria-label="Change speed">×1</button>
-          <button class="btn" id="mpause" type="button" aria-label="Pause" aria-pressed="false">❚❚</button>
+          <button class="btn" id="mpause" type="button" aria-label="Pause" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
           <button class="btn" id="mrestart" type="button" aria-label="Restart">↻</button>
           <button class="btn" id="mhome" type="button" aria-label="Home menu">⌂</button>
           <button class="btn" id="mguide" type="button" aria-label="Field guide">?</button>
-          <button class="btn" id="mmore" type="button" aria-label="Menu and settings" aria-expanded="false" aria-controls="settings">☰</button>
+          <button class="btn" id="mmore" type="button" aria-label="Menu and settings" aria-expanded="false" aria-controls="settings"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
         </div>
       </div>
     </div>
@@ -691,29 +962,23 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <div class="card" id="settings">
         <div class="sheet-head"><b>Menu</b><button class="btn" id="mclose" type="button">Done</button></div>
         <button class="btn primary wide desk-only" id="start" type="button">Start wave 1</button>
-        <div class="row desk-only">
-          <button class="btn" style="flex:1" id="restart" type="button">Restart</button>
-          <button class="btn" style="flex:1" id="tohome" type="button">Home</button>
-          <button class="btn" style="flex:1" id="guide" type="button">Field guide</button>
-        </div>
-        <label class="switch" for="auto"><input type="checkbox" id="auto" checked> Start the next wave automatically</label>
+        <label class="switch" for="auto"><input type="checkbox" id="auto" checked> Start waves automatically</label>
         <div class="desk-only">
-          <div class="k" style="margin-bottom:6px">Speed</div>
-          <div class="seg" id="speed" role="group" aria-label="Game speed"></div>
+                    <div class="seg" id="speed" role="group" aria-label="Game speed"></div>
         </div>
-        <div>
-          <div class="k" style="margin-bottom:6px">Sound</div>
-          <div class="sound">
-            <button class="btn" id="musicBtn" type="button" aria-pressed="true">Music on</button>
-            <button class="btn" id="sfxBtn" type="button" aria-pressed="true">Effects on</button>
-          </div>
+        <div class="tools">
+          <button class="tool" id="restart" type="button"><svg class="ic" aria-hidden="true"><use href="#i-restart"/></svg><span>Restart</span></button>
+          <button class="tool" id="tohome" type="button"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></button>
+          <button class="tool" id="guide" type="button" aria-label="Field guide"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Guide</span></button>
+          <button class="tool" id="musicBtn" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg><span>Music</span></button>
+          <button class="tool" id="sfxBtn" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg><span>Effects</span></button>
         </div>
       </div>
 
       <div class="card mob-hide">
-        <p class="eyebrow">Enemies</p>
+        <h2 id="ehead">Threats</h2>
         <ul class="elist" id="elist"></ul>
-        <p class="note">Field: on the board now. Next: still to come. Between waves, Next shows the coming wave. Tap one for details.</p>
+        
       </div>
 
       <div class="card mob-hide" id="panel"></div>
@@ -1438,13 +1703,20 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     g.fillStyle = P.tissue; g.fillRect(0, 0, W, H);
     let seed = 11 + m.turns;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    g.fillStyle = P.tissueDot;
-    for (let i = 0; i < 520; i++) { g.beginPath(); g.arc(rnd() * W, rnd() * H, 1 + rnd() * 3.5, 0, Math.PI * 2); g.fill(); }
+    const vg = g.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, W * 0.62); vg.addColorStop(0, '#5a2c38'); vg.addColorStop(1, '#351921');
+    g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 70; i++) {   // rounded tissue cells, kept faint so towers and threats stand out
+      const x = rnd() * W, y = rnd() * H, r = 14 + rnd() * 26, a = rnd() * 3;
+      g.fillStyle = 'rgba(255,170,160,0.045)'; g.beginPath(); g.ellipse(x, y, r, r * 0.78, a, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(30,8,14,0.16)'; g.beginPath(); g.arc(x + r * 0.1, y, r * 0.24, 0, Math.PI * 2); g.fill();
+    }
     g.lineJoin = 'round'; g.lineCap = 'round';
     const trace = () => { g.beginPath(); g.moveTo(m.wp[0].x, m.wp[0].y); for (let i = 1; i < m.wp.length; i++) g.lineTo(m.wp[i].x, m.wp[i].y); };
-    trace(); g.strokeStyle = P.wall; g.lineWidth = C * 0.8; g.stroke();
+    trace(); g.strokeStyle = '#16080c'; g.lineWidth = C * 0.86; g.stroke();
+    trace(); g.strokeStyle = '#7d2630'; g.lineWidth = C * 0.76; g.stroke();
     trace(); g.strokeStyle = P.lumenEdge; g.lineWidth = C * 0.62; g.stroke();
     trace(); g.strokeStyle = P.lumen; g.lineWidth = C * 0.5; g.stroke();
+    g.save(); g.translate(0, -C * 0.15); trace(); g.strokeStyle = 'rgba(255,225,215,0.13)'; g.lineWidth = C * 0.09; g.stroke(); g.restore();
     g.strokeStyle = 'rgba(255,214,204,0.28)'; g.lineWidth = 2;
     const keep = MAP; MAP = m;
     for (let d = 30; d < m.total - 40; d += 70) {
@@ -1953,13 +2225,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   // ---------- DOM ----------
   const $ = id => document.getElementById(id);
+  const ICON = n => `<svg class="ic i-${n}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const cv = $('cv'), ctx = cv.getContext('2d'), mainCtx = ctx, overlay = $('overlay'), ov = $('ov');
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   // ROT: on phones and portrait tablets the 16×10 board is drawn rotated 90°, so blood flows from top to bottom.
   // The vertical board is switched off: every device plays the same horizontal map. It is not ready to ship:
   // towers draw lying on their side and taps do not line up with the drawn board. Fix both before turning it on.
   const ALLOW_VERTICAL = false;
-  let ROT = false, popKey = '';
+  let ROT = false, popKey = '', ctxKey = '';
   const portraitQ = window.matchMedia('(max-width: 920px) and (orientation: portrait)');
   // On a phone or tablet held upright, use the upright board only when it gives clearly bigger cells than the wide one
   // (on short screens, such as an iPhone SE with the browser bars showing, the wide board is bigger).
@@ -2020,10 +2293,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     const d = TOWERS[k], b = document.createElement('button');
     b.type = 'button'; b.className = 'tbtn'; b.id = 'tb-' + k; b.setAttribute('aria-pressed', 'false');
     b.setAttribute('aria-label', `${d.name}, ${d.cost} energy`); b.title = d.name;
-    b.appendChild(iconCanvas(44, g => { g.fillStyle = '#1d1517'; g.strokeStyle = d.color; g.lineWidth = 2; g.beginPath(); g.roundRect(-20, -20, 40, 40, 9); g.fill(); g.stroke();
-      Mascot.setLevel(1); Mascot.drawRig(g, 0, 15, 0.27, Mascot.newState(), Mascot.CFG[MK[k]], 0, false); }));
+    b.style.setProperty('--tc', d.color);
+    b.appendChild(iconCanvas(96, g => { Mascot.setLevel(1); Mascot.drawRig(g, 0, 40, 0.68, Mascot.newState(), Mascot.CFG[MK[k]], 0, true); }));
     const nm = document.createElement('span'); nm.className = 'nm';
-    nm.innerHTML = `<span>${d.name} <kbd>${i + 1}</kbd></span><span class="cost">${d.cost}</span>`;
+    nm.innerHTML = `<span>${d.name} <kbd>${i + 1}</kbd></span><span class="cost">${ICON('bolt')}${ICON('lock')}<span class="n">${d.cost}</span></span>`;
     const rl = document.createElement('span'); rl.className = 'rl';
     rl.innerHTML = (d.premium ? '<span class="prem">Premium</span> ' : '') + `<span class="role">${d.role}</span>`;
     if (d.premium) b.classList.add('premium');
@@ -2048,21 +2321,20 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   ETYPES.forEach(k => {
     const d = ENEMIES[k], li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.className = 'erow idle';
-    b.appendChild(iconCanvas(34, g => { const sc = Math.min(1, 12 / d.r) * (k === 'smoke' || k === 'dia' ? 0.85 : 1); g.scale(sc, sc); enemyShape(g, k, d.r, 0.3, 0); }));
-    const tx = document.createElement('span');
-    tx.innerHTML = `<span class="en">${d.name}</span><br><span class="ed">${d.short} · ${d.pts} pt${d.pts > 1 ? 's' : ''}</span>`;
+    b.title = `${d.name} · ${d.short} · ${d.pts} pt${d.pts > 1 ? 's' : ''}`;
+    b.appendChild(iconCanvas(48, g => { const sc = Math.min(1.6, 17 / d.r) * (k === 'smoke' || k === 'dia' ? 0.85 : 1); g.scale(sc, sc); enemyShape(g, k, d.r, 0.3, 0); }));
+    const tx = document.createElement('span'); tx.className = 'en'; tx.textContent = d.name;
     const cnt = document.createElement('span'); cnt.className = 'ec';
-    cnt.innerHTML = `<b>0</b><span>next 0</span>`;
     b.append(tx, cnt);
     b.addEventListener('click', () => { S.fact = { kind: 'enemy', key: k }; S.sel = null; panelKey = ''; });
     li.appendChild(b); $('elist').appendChild(li);
     const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'echip'; chip.hidden = true;
-    chip.appendChild(iconCanvas(26, g => { const sc = Math.min(1, 10 / d.r) * (k === 'smoke' || k === 'dia' ? 0.85 : 1); g.scale(sc, sc); enemyShape(g, k, d.r, 0.3, 0); }));
+    chip.appendChild(iconCanvas(32, g => { const sc = Math.min(1.2, 12 / d.r) * (k === 'smoke' || k === 'dia' ? 0.85 : 1); g.scale(sc, sc); enemyShape(g, k, d.r, 0.3, 0); }));
     const cc = document.createElement('span'); cc.textContent = '0'; chip.appendChild(cc);
     chip.setAttribute('aria-label', d.name);
-    chip.addEventListener('click', () => { S.fact = { kind: 'enemy', key: k }; S.sel = null; panelKey = ''; hint(`${d.name} · ${d.short}`); });
+    chip.addEventListener('click', () => { S.fact = { kind: 'enemy', key: k }; S.sel = null; panelKey = ''; if (!ctxOn) hint(`${d.name} · ${d.short}`); });
     $('echips').appendChild(chip);
-    erows[k] = { row: b, field: cnt.querySelector('b'), next: cnt.querySelector('span'), last: '', chip, cc };
+    erows[k] = { row: b, cnt, last: '', chip, cc };
   });
 
   const speedBtns = [];
@@ -2077,21 +2349,28 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   const landQ = window.matchMedia('(max-width: 1100px) and (max-height: 520px) and (orientation: landscape)');
   // Fit to screen: reserve the space above the board and the space the tower buttons need, and give the board the rest.
   // Desktop: tower row under the board. Portrait phone or tablet: dock pinned to the bottom. Phone sideways: dock at the side.
+  // On upright phones and tablets a strip under the board (#ctx) shows tower actions and facts, so nothing covers the board.
+  // Very short screens have no room for it and keep the small popover on the board.
+  const ctxMin = () => window.innerHeight < 740 ? 134 : 146;
+  let ctxOn = false;
   function fitBoard() {
     const st = $('stagebox'), bottomDock = dockQ.matches && !landQ.matches;
-    $('app').style.paddingBottom = bottomDock ? (dock.offsetHeight + 16) + 'px' : '';
-    const top = st.getBoundingClientRect().top + window.scrollY;
+    ctxOn = bottomDock && window.innerHeight >= 600;
+    $('ctx').hidden = !ctxOn; document.body.classList.toggle('ctx-on', ctxOn);
+    $('app').style.paddingBottom = bottomDock ? (dock.offsetHeight + 8) + 'px' : '';
+    const above = $('gfr').getBoundingClientRect(), stats = document.querySelector('.stats').getBoundingClientRect();
+    const top = bottomDock ? Math.max(above.bottom, stats.bottom) + 8 : st.getBoundingClientRect().top + window.scrollY;
     const padB = parseFloat(getComputedStyle($('app')).paddingBottom) || 16;
-    const below = landQ.matches ? 8 : bottomDock ? dock.offsetHeight + $('echips').offsetHeight + document.querySelector('.rotate-tip').offsetHeight + 26 : dock.offsetHeight + 14 + padB;
+    const below = landQ.matches ? 8 : bottomDock ? dock.offsetHeight + 46 + (ctxOn ? ctxMin() + 8 : 0) + 12 : dock.offsetHeight + 20 + padB;
     st.style.setProperty('--reserve', Math.round(top + below) + 'px');
     layout();
     const side = document.querySelector('aside');
     if (dockQ.matches) side.style.removeProperty('--aside-h');
     else side.style.setProperty('--aside-h', Math.max(260, window.innerHeight - (side.getBoundingClientRect().top + window.scrollY) - padB - 2) + 'px');
-    popKey = '';
+    popKey = ''; ctxKey = '';
   }
   const fitDock = fitBoard;
-  if (window.ResizeObserver) { const ro = new ResizeObserver(fitBoard); ro.observe(dock); ro.observe(document.querySelector('header')); ro.observe($('gfr')); }
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fitBoard); ro.observe(dock); ro.observe(document.querySelector('.stats')); ro.observe($('gfr')); }
   window.addEventListener('resize', fitBoard); window.addEventListener('orientationchange', () => setTimeout(fitBoard, 250));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBoard);
   fitBoard();
@@ -2130,8 +2409,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   $('echips').prepend(noChips);
   const musicBtn = $('musicBtn'), sfxBtn = $('sfxBtn');
   const soundLabels = () => {
-    musicBtn.textContent = SFX.musicOn ? 'Music on' : 'Music off'; musicBtn.setAttribute('aria-pressed', String(SFX.musicOn));
-    sfxBtn.textContent = SFX.sfxOn ? 'Effects on' : 'Effects off'; sfxBtn.setAttribute('aria-pressed', String(SFX.sfxOn));
+    for (const [b, on, nm] of [[musicBtn, SFX.musicOn, 'Music'], [sfxBtn, SFX.sfxOn, 'Effects']]) {
+      b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', nm); b.title = nm + (on ? ' on' : ' off');
+    }
   };
   musicBtn.addEventListener('click', () => { SFX.init(); SFX.toggleMusic(); if (S.started) SFX.startMusic(); soundLabels(); });
   sfxBtn.addEventListener('click', () => { SFX.init(); SFX.toggleSfx(); soundLabels(); SFX.play('place'); });
@@ -2153,7 +2433,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   function pickBuild(k) {
     if (S.over || !S.started || !unlocked(k)) return;
     S.build = S.build === k ? null : k; S.sel = null; S.pending = null;
-    if (S.build && window.matchMedia('(pointer: coarse)').matches) hint(`Tap the board twice to place ${TOWERS[k].name}, or drag it`);
+    if (S.build && !ctxOn && window.matchMedia('(pointer: coarse)').matches) hint(`Tap the board twice to place ${TOWERS[k].name}, or drag it`);
     if (S.build) S.fact = { kind: 'tower', key: k };
     panelKey = '';
   }
@@ -2376,7 +2656,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     ov.querySelectorAll('.rep-ic').forEach(el => { const k = el.dataset.e, d = ENEMIES[k]; el.appendChild(iconCanvas(26, g => { const sc = Math.min(1, 10 / d.r) * (k === 'smoke' || k === 'dia' ? 0.85 : 1); g.scale(sc, sc); enemyShape(g, k, d.r, 0.3, 0); })); });
     $('again').addEventListener('click', () => beginGame());
     $('change').addEventListener('click', goHome);
-    $('again').focus();
+    $('again').focus({ preventScroll: true });
   }
 
   // ---------- Input ----------
@@ -2428,6 +2708,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     S.hover = cell;
     if (ex) {
       S.sel = S.sel === ex ? null : ex; S.build = null; S.pending = null; panelKey = '';
+      S.fact = null;
       if (S.sel) { ex.quote = pickQuote(ex); if (ex.st.fireT < 0) ex.st.celT = 0; }
       return;
     }
@@ -2770,12 +3051,16 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     ctx.fillStyle = color + '1f'; ctx.strokeStyle = color + 'aa'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
+  const INK_DK = '#16080c';
   function drawTower(t, ghost) {
     const d = TOWERS[t.type], half = C * 0.9;
     ctx.save();
     if (ghost) ctx.globalAlpha = 0.6;
-    ctx.fillStyle = 'rgba(29,21,23,0.6)'; ctx.strokeStyle = d.color; ctx.lineWidth = S.sel === t ? 4 : 2.5;
-    ctx.beginPath(); ctx.roundRect(t.x - half, t.y - half, half * 2, half * 2, 18); ctx.fill(); ctx.stroke();
+    // a glossy pad in the tower's colour, inked like the mascots
+    const pad = (dy) => { ctx.beginPath(); ctx.roundRect(t.x - half + 2, t.y - half + 2 + dy, half * 2 - 4, half * 2 - 6, 20); };
+    ctx.lineWidth = 4; ctx.strokeStyle = INK_DK; ctx.fillStyle = INK_DK; pad(1.5); ctx.fill(); pad(0); ctx.stroke();
+    ctx.fillStyle = '#3a1f28'; ctx.fill(); ctx.fillStyle = d.color + (S.sel === t ? '80' : '4d'); ctx.fill();
+    ctx.strokeStyle = S.sel === t ? '#fff3e6' : d.color; ctx.lineWidth = S.sel === t ? 3 : 2; ctx.beginPath(); ctx.roundRect(t.x - half + 5, t.y - half + 5, half * 2 - 10, half * 2 - 12, 16); ctx.stroke();
     const st = t.st || ghostState(t.type);
     Mascot.setLevel(t.level || 1);
     ctx.translate(t.x, 0); ctx.scale(t.face || 1, 1); ctx.translate(-t.x, 0);
@@ -2795,8 +3080,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     if (e.hp >= e.max) return;
     const w = Math.max(20, e.d.r * 2.2), f = Math.max(0, e.hp / e.max), top = -e.d.r * (e.type === 'dia' ? 1.55 : 1) - 11;
     upright(e.x, e.y);
-    ctx.fillStyle = 'rgba(23,17,19,0.85)'; ctx.fillRect(-w / 2, top, w, 4);
-    ctx.fillStyle = f > 0.5 ? P.good : f > 0.25 ? P.warn : P.bad; ctx.fillRect(-w / 2, top, w * f, 4);
+    ctx.fillStyle = INK_DK; ctx.beginPath(); ctx.roundRect(-w / 2 - 2, top - 2, w + 4, 9, 4.5); ctx.fill();
+    ctx.fillStyle = f > 0.5 ? P.good : f > 0.25 ? P.warn : P.bad; ctx.beginPath(); ctx.roundRect(-w / 2, top, Math.max(3, w * f), 5, 2.5); ctx.fill();
     ctx.restore();
   }
   function drawEnemy(e) {
@@ -2921,16 +3206,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       const a = Math.min(1, S.banner.t / 0.4), bw = Math.min(520, SW - 40);
       ctx.globalAlpha = a;
       const bb = S.banner.boss;
-      ctx.fillStyle = bb ? 'rgba(74,14,22,0.9)' : 'rgba(23,17,19,0.82)';
-      ctx.beginPath(); ctx.roundRect(SW / 2 - bw / 2, 22, bw, 92 * big, 14); ctx.fill();
+      ctx.fillStyle = INK_DK; ctx.beginPath(); ctx.roundRect(SW / 2 - bw / 2 - 3, 19, bw + 6, 92 * big + 8, 25); ctx.fill();
+      const bg = ctx.createLinearGradient(0, 22, 0, 22 + 92 * big);
+      bg.addColorStop(0, bb ? '#c23a42' : '#f7c869'); bg.addColorStop(1, bb ? '#7d1c26' : '#e39a35');
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(SW / 2 - bw / 2, 22, bw, 92 * big, 22); ctx.fill();
       if (bb) {
         const pulse = REDUCE_MOTION ? 1 : 0.6 + 0.4 * Math.abs(Math.sin(S.time * 5));
         ctx.strokeStyle = `rgba(226,96,79,${pulse})`; ctx.lineWidth = 3; ctx.stroke();
       }
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = bb ? '#ffd7cf' : P.fg; ctx.font = `800 ${Math.round(32 * big)}px "Bricolage Grotesque", system-ui, sans-serif`;
+      ctx.fillStyle = bb ? '#fff0ea' : '#3a1409'; ctx.font = `800 ${Math.round(32 * big)}px "Bricolage Grotesque", system-ui, sans-serif`;
       ctx.fillText(S.banner.title, SW / 2, 22 + 32 * big, bw - 24);
-      ctx.fillStyle = bb ? '#f0a296' : '#b5a29e'; ctx.font = `${bb ? 700 : 600} ${Math.round((bb ? 20 : 16) * big)}px "Atkinson Hyperlegible", system-ui, sans-serif`;
+      ctx.fillStyle = bb ? '#ffd0c6' : '#5e2a12'; ctx.font = `${bb ? 700 : 600} ${Math.round((bb ? 20 : 16) * big)}px "Atkinson Hyperlegible", system-ui, sans-serif`;
       ctx.fillText(S.banner.sub, SW / 2, 22 + 68 * big, bw - 24);
       ctx.globalAlpha = 1;
     }
@@ -3001,20 +3288,36 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   // ---------- Tower popover ----------
   function doUpgrade(t) { const c = upCost(t); if (t.level < 3 && S.coins >= c) { S.coins -= c; S.spentTotal += c; t.spent += c; t.level++; panelKey = ''; popKey = ''; SFX.play('upgrade'); } }
   function doSell(t) { S.coins += refund(t); S.spentTotal -= refund(t); S.towers = S.towers.filter(x => x !== t); S.sel = null; panelKey = ''; popKey = ''; SFX.play('sell'); }
+  // The selected tower's name, chat line and actions; used by the popover on the board and by the strip under it.
+  function fillTowerCard(el, t) {
+    const d = TOWERS[t.type], q = t.quote, cost = upCost(t), max = t.level >= 3;
+    el.innerHTML = (q ? `<div class="say"><b>${q.role ? 'My job' : `Kidney at ${q.stage}`}</b>${q.text}</div>` : '') + `<div class="ph"><span>${d.name} <small>level ${t.level} of 3</small></span><button class="x" type="button" aria-label="Close">×</button></div>
+      <div class="pb"><button class="btn primary" type="button" data-a="up" ${max || S.coins < cost ? 'disabled' : ''}>${max ? 'Max level' : `Upgrade ${ICON('bolt')}${cost}`}</button>
+      <button class="btn" type="button" data-a="sell" aria-label="Clear this tower and get ${refund(t)} energy back">Clear +${refund(t)}</button></div>`;
+    el.querySelector('.x').addEventListener('click', () => { S.sel = null; panelKey = ''; });
+    el.querySelector('[data-a="up"]').addEventListener('click', () => doUpgrade(t));
+    el.querySelector('[data-a="sell"]').addEventListener('click', () => doSell(t));
+  }
+  // The strip under the board on upright phones and tablets: selected tower, picked tower, tapped threat, or a tip.
+  function renderCtx() {
+    if (!ctxOn) return;
+    const el = $('ctx'), t = S.sel && S.towers.includes(S.sel) && !S.over ? S.sel : null;
+    const key = t ? `t${S.towers.indexOf(t)}-${t.level}-${S.coins >= upCost(t)}-${t.quote ? t.quote.text : ''}` : S.build ? 'b' + S.build : S.fact && S.fact.kind === 'enemy' ? 'e' + S.fact.key : 'tip';
+    if (key === ctxKey) return;
+    ctxKey = key; el.className = 'ctx' + (t ? ' tower' : key === 'tip' ? ' tip' : ''); el.scrollTop = 0;
+    if (t) { fillTowerCard(el, t); return; }
+    if (S.build) { const d = TOWERS[S.build]; el.innerHTML = `<div class="ph"><span>${d.name} <small>${d.role}</small></span><button class="x" type="button" aria-label="Cancel">×</button></div><p>${BEST[S.build]}</p><p class="do">Drag it onto the board, or tap a spot twice.</p>`; }
+    else if (key !== 'tip') { const d = ENEMIES[S.fact.key]; el.innerHTML = `<div class="ph"><span>${d.name} <small>${d.short}</small></span><button class="x" type="button" aria-label="Close">×</button></div><p class="do">${BEATEN[S.fact.key]}</p><p>${d.fact}</p>`; }
+    else { el.innerHTML = `<p><b>Pick a defender below</b> and drag it beside the vessel. Tap a threat above to see how to beat it.</p>${window.innerWidth <= 520 ? '<p class="turn">Turn your phone sideways for a bigger board</p>' : ''}`; return; }
+    el.querySelector('.x').addEventListener('click', () => { S.build = null; S.pending = null; S.fact = null; panelKey = ''; });
+  }
   function renderPop() {
     const pop = $('pop'), t = S.sel;
-    if (!t || S.over || !S.towers.includes(t)) { if (!pop.hidden) { pop.hidden = true; popKey = ''; } return; }
-    const cost = upCost(t), max = t.level >= 3, key = `${S.towers.indexOf(t)}-${t.level}-${S.coins >= cost}-${ROT}-${t.quote ? t.quote.text : ''}`;
+    if (ctxOn || !t || S.over || !S.towers.includes(t)) { if (!pop.hidden) { pop.hidden = true; popKey = ''; } return; }
+    const cost = upCost(t), key = `${S.towers.indexOf(t)}-${t.level}-${S.coins >= cost}-${ROT}-${t.quote ? t.quote.text : ''}`;
     if (key === popKey) return;
     popKey = key;
-    const d = TOWERS[t.type];
-    const q = t.quote;
-    pop.innerHTML = (q ? `<div class="say"><b>${q.role ? 'My job' : `Kidney at ${q.stage}`}</b>${q.text}</div>` : '') + `<div class="ph"><span>${d.name} <small>· level ${t.level}</small></span><button class="x" type="button" aria-label="Close">×</button></div>
-      <div class="pb"><button class="btn primary" type="button" data-a="up" ${max || S.coins < cost ? 'disabled' : ''}>${max ? 'Max level' : `Upgrade ${cost}`}</button>
-      <button class="btn" type="button" data-a="sell" aria-label="Clear this tower and get ${refund(t)} energy back">Clear +${refund(t)}</button></div>`;
-    pop.querySelector('.x').addEventListener('click', () => { S.sel = null; panelKey = ''; });
-    pop.querySelector('[data-a="up"]').addEventListener('click', () => doUpgrade(t));
-    pop.querySelector('[data-a="sell"]').addEventListener('click', () => doSell(t));
+    fillTowerCard(pop, t);
     pop.hidden = false;
     const box = $('stagebox').getBoundingClientRect(), { fx, fy } = toScreen(t.x, t.y);
     const cell = box.width / (ROT ? ROWS : COLS) * 1.6, pw = pop.offsetWidth || 188, ph = pop.offsetHeight || 96;
@@ -3079,7 +3382,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       last.g = g;
       $('egfr').textContent = g; $('pill').textContent = st; $('pill').style.background = col;
       $('fill').style.width = Math.max(0, Math.min(100, S.egfr)) + '%'; $('fill').style.backgroundColor = col;
-      $('track').setAttribute('aria-valuenow', g);
+      $('track').setAttribute('aria-valuenow', g); $('gfr').classList.toggle('worried', g < 60);
     }
     $('gfr').classList.toggle('hit', S.kHit > 0.2);
     const ks = $('ksay'), say = S.kSay && !S.over && !(S.kSay.d > 0) ? S.kSay : null;
@@ -3116,7 +3419,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         b.dataset.lock = String(open);
         b.classList.toggle('locked', !open);
         b.querySelector('.role').textContent = open ? TOWERS[k].role : `Unlocks at stage ${TOWERS[k].unlock}`;
-        b.querySelector('.cost').dataset.u = `Stage ${TOWERS[k].unlock}`;
+        b.querySelector('.cost .n').textContent = open ? TOWERS[k].cost : `Stage ${TOWERS[k].unlock}`;
+        b.setAttribute('aria-label', open ? `${TOWERS[k].name}, ${TOWERS[k].cost} energy` : `${TOWERS[k].name}, unlocks at stage ${TOWERS[k].unlock}`);
       }
     }
     const field = {}, next = {};
@@ -3134,15 +3438,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       const r = erows[k], sig = field[k] + '/' + next[k] + (preview ? 'p' : '');
       if (r.last === sig) continue;
       r.last = sig;
-      r.field.textContent = field[k]; r.next.textContent = (preview ? 'next wave ' : 'next ') + next[k];
       r.chip.hidden = !field[k] && !next[k]; r.cc.textContent = preview ? `×${next[k]}` : next[k] ? `${field[k]} +${next[k]}` : String(field[k]);
-      r.chip.setAttribute('aria-label', `${ENEMIES[k].name}: ${preview ? `${next[k]} in the next wave` : `${field[k]} on the board, ${next[k]} to come`}`);
+      r.cnt.textContent = r.chip.hidden ? '' : r.cc.textContent;
+      const say = `${ENEMIES[k].name}: ${preview ? `${next[k]} in the next wave` : `${field[k]} on the board, ${next[k]} to come`}`;
+      r.chip.setAttribute('aria-label', say); r.row.setAttribute('aria-label', say);
       r.chip.style.opacity = field[k] || preview ? '1' : '.55';
       r.row.classList.toggle('idle', !field[k] && !next[k]);
       r.row.classList.toggle('live', field[k] > 0);
     }
+    setText('ehead', preview ? 'Next wave' : 'Threats on the board');
     renderPanel();
     renderPop();
+    renderCtx();
     const anyChip = ETYPES.some(k => !erows[k].chip.hidden);
     const chipSig = anyChip + '/' + preview;
     if (last.noChips !== chipSig) { last.noChips = chipSig; noChips.hidden = !(preview && anyChip); $('echips').hidden = !anyChip; }
@@ -3178,11 +3485,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       <button class="btn primary hstart" id="go" type="button">Start game</button>
       <nav class="hmenu" aria-label="Menu">
         <button class="btn" id="howto" type="button">Tutorial<small id="howto-new"></small></button>
-        <button class="btn" id="h-about" type="button">About Renal Defense<small>Team · facts · donate</small></button>
+        <button class="btn" id="h-about" type="button">About the game<small>Team · facts · donate</small></button>
         <button class="btn" id="h-privacy" type="button">Privacy policy<small>No data collected</small></button>
         <a class="btn" id="h-ig" href="${IG}" target="_blank" rel="noopener">Instagram ↗<small>@dialysisandbeyond</small></a>
       </nav>
-      <p class="home-foot">An educational game, not medical advice. Ask your doctor about your own health.<br><span>Version 2.5.1 · © 2026 Dialysis and Beyond. All rights reserved.</span></p>
+      <p class="home-foot">An educational game, not medical advice. Ask your doctor about your own health.<br><span>Version 2.6 · © 2026 Dialysis and Beyond. All rights reserved.</span></p>
     </div>
     <div class="hsheet" id="hsheet" hidden role="dialog" aria-modal="true" aria-labelledby="hs-title">
       <div class="hs-in">

@@ -1,5 +1,7 @@
 # Renal Defense
 
+> **Version 2.6** redraws the interface in the mascots’ style (ink outlines, glossy buttons, a colour tile for each defender) and reworks the layout for phones, tablets and desktop. On upright phones and tablets, tower actions and facts sit under the board instead of covering it.
+>
 > **Version 2.5.1** renames the tower "Sell" button to "Clear", and adds a copyright notice and a licence file (all rights reserved).
 >
 > **Version 2.5** fixes play on phones: the game screen no longer scrolls or zooms, the status bars are slimmer, and Restart, Home, Field guide and settings move into a ☰ menu.
