@@ -16,7 +16,9 @@ A browser tower defense game about protecting kidney health. Threats travel thro
 
 ## Play
 
-Open `index.html` in any modern browser. No build step or dependencies.
+Open `index.html` in any modern browser, with `game.js` in the same folder. No build step or dependencies.
+
+The game code is in `game.js`, and `vercel.json` sets the security headers for the live site. Inline scripts are blocked there, so keep all JavaScript in `game.js`.
 
 Works on phones, tablets and desktop browsers. On phones and tablets the weapons and wave controls sit in a tray pinned to the bottom of the screen, and towers are placed with two taps (preview, then confirm).
 
