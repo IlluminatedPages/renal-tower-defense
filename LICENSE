@@ -1,15 +1,32 @@
 Copyright © 2026 Dialysis and Beyond (Nathaniel Alejandrino). All rights reserved.
 
-Renal Defense, including its code, characters, artwork, animation, sound, music,
-text and health content, is protected by copyright.
+This licence covers Renal Defense: its code, characters, artwork, animation, sound,
+music, text and health content. The source is public so that people can read it.
+It is not open source.
 
-You may play the game at https://renal-tower-defense.vercel.app and share links to it.
+You may, free of charge:
 
-You may not copy, modify, distribute, publish, sell or create derivative works from
-any part of this repository or the game without prior written permission.
+- play the game at https://renal-tower-defense.vercel.app and share links to it
+- show the live game in a class, clinic, talk or community event, if you do not
+  charge for it
+- share screenshots and short gameplay clips, if you credit "Renal Defense by
+  Dialysis and Beyond" and do not use them to advertise or sell something else
+- read the code in this repository, and view and fork it on GitHub as GitHub's
+  Terms of Service allow
+
+You may not, without written permission first:
+
+- copy or reuse the code, characters, artwork, sound, music or text elsewhere
+- publish or host your own copy of the game, changed or unchanged
+- sell the game or any part of it, or make other works based on it
+
+Nothing here limits rights the law gives you that cannot be excluded.
 
 The fonts used by the game (Bricolage Grotesque, Atkinson Hyperlegible and
 JetBrains Mono) are loaded from Google Fonts and are licensed separately under the
 SIL Open Font License.
 
-For permission requests, contact dialysisandbeyond@gmail.com.
+The game is provided as is, without warranty. It is educational and is not medical
+advice.
+
+To ask for permission, contact dialysisandbeyond@gmail.com.

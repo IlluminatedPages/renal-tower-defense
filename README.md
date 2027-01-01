@@ -52,4 +52,6 @@ The eGFR figure is a game score, not a medical reading. Health facts in the game
 
 ## Licence
 
-© 2026 Dialysis and Beyond. All rights reserved. See [LICENSE](LICENSE).
+© 2026 Dialysis and Beyond. All rights reserved. The source is public to read, but it is not open source.
+
+You may play and share the game, show it live in a free class or clinic, and share credited screenshots and short clips. Please ask before copying, changing, hosting or selling any part of it. See [LICENSE](LICENSE) for the full terms.
